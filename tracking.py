@@ -10,10 +10,10 @@ class Kuzatuv:
     def __init__(self, fps, kadr_balandligi, tarix=15, eskirish=60):
         self.fps = fps
         self.balandlik = kadr_balandligi
-        self.tarix = tarix            # har bir mashina uchun nechta oxirgi nuqta saqlanadi
-        self.eskirish = eskirish      # shuncha kadr ko'rinmasa, mashina o'chiriladi
-        self.izlar = {}               # id -> deque[(kadr_no, x, y)]
-        self.oxirgi = {}              # id -> oxirgi ko'ringan kadr
+        self.tarix = tarix         
+        self.eskirish = eskirish      
+        self.izlar = {}           
+        self.oxirgi = {}            
 
     def yangila(self, obyektlar, kadr_no):
         harakat = {}
