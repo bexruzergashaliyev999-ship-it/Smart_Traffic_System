@@ -4,6 +4,9 @@ YOLO + ByteTrack bilan mashinalarni sanaydi, ARIMA + Random Forest bilan keyingi
 svetofor yashil vaqtini oqimga moslab (Webster usuli) hisoblaydi, navbat simulyatsiyasi bilan qat'iy rejimga solishtiradi
 va hammasini Streamlit panelida ko'rsatib, PDF hisobot beradi.
 
+## Taqdimot videosi
+[Videoni ko'rish](docs/Aqlli_chorraha_taqdimot.mp4)
+
 ## O'rnatish (PyCharm terminali, `Smart_Traffic_System` papkasida)
     pip install -r requirements.txt
 
