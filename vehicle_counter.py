@@ -1,4 +1,3 @@
-"""Mashinalarni sanash: sanash chizig'ining bir tomonidan ikkinchisiga o'tganlar hisoblanadi, zonadagilar zichlikni beradi."""
 from collections import Counter
 from dataclasses import dataclass
 
@@ -12,12 +11,10 @@ class Chiziq:
 
 
 def _yo(a, b, c):
-    """c nuqta a->b chiziqning qaysi tomonida (ishorasi bilan)."""
     return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
 
 def kesma_ichida(p, a, b, zaxira=0.05):
-    """p nuqtaning a-b chizig'idagi proyeksiyasi kesma ichidami (chetlariga ozgina zaxira bilan)."""
     dx, dy = b[0] - a[0], b[1] - a[1]
     uzunlik2 = dx * dx + dy * dy
     if uzunlik2 == 0:
@@ -27,7 +24,6 @@ def kesma_ichida(p, a, b, zaxira=0.05):
 
 
 def poligonda(nuqta, poligon):
-    """Nuqta poligon ichidami (ray casting)."""
     x, y = nuqta
     ichida = False
     n = len(poligon)
@@ -52,8 +48,6 @@ class Sanagich:
         self._otgan = set()                                      # bir mashina bir chiziqda 1 marta
 
     def yangila(self, id, sinf, nuqta):
-        """Mashina chiziqning bir tomonidan ikkinchisiga o'tgan bo'lsa sanaydi.
-        Tomon almashuvi kuzatiladi, shuning uchun o'tish paytida bir-ikki kadr aniqlanmay qolsa ham sanaladi."""
         for c in self.chiziqlar:
             kalit = (id, c.nom)
             hozir = 1 if _yo(c.a, c.b, nuqta) > 0 else -1
