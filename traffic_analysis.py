@@ -1,4 +1,3 @@
-"""Tirbandlik darajasini tahlil qiladi va natijani CSV hamda SQLite ga yozadi."""
 import sqlite3
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -11,7 +10,6 @@ DARAJALAR = ["Bo'sh", "O'rtacha", "Zich", "Tirband"]
 
 
 def tirbandlik_indeksi(zichlik, tezlik, zichlik_maks=40, tezlik_normal=0.15):
-    """0 (bo'sh) .. 1 (to'liq tirband). Zichlik ko'p va tezlik past bo'lsa indeks oshadi."""
     z = min(1.0, zichlik / zichlik_maks)
     s = 1.0 - min(1.0, tezlik / tezlik_normal)
     return round(0.6 * z + 0.4 * s, 3)
@@ -28,8 +26,6 @@ def daraja(indeks):
 
 
 class Tahlilchi:
-    """Video vaqti bo'yicha interval (masalan 60 soniya) ichidagi ma'lumotlarni yig'adi."""
-
     def __init__(self, chiziq_nomlari, interval_sek=60, boshlanish=None,
                  zichlik_maks=40, tezlik_normal=0.15):
         self.nomlar = list(chiziq_nomlari)
@@ -78,7 +74,6 @@ class Tahlilchi:
         self._zichlik, self._tezlik = [], []
 
     def yakunla(self, vaqt_sek, sanagich):
-        """Oxirgi to'liqmas interval kamida yarmi o'tgan bo'lsagina yoziladi (aks holda sonlar kam chiqadi)."""
         if self._int_boshi is not None and vaqt_sek - self._int_boshi >= self.interval / 2:
             self._yop(sanagich, vaqt_sek)
 
@@ -92,7 +87,6 @@ def oqish(csv_yoli):
 
 
 def saqlash(df, csv_yoli="data/traffic_data.csv", db_yoli="data/traffic.db"):
-    """Yangi qatorlarni eskilariga qo'shadi (bir xil vaqt bo'lsa yangisi qoladi)."""
     csv_yoli = Path(csv_yoli)
     csv_yoli.parent.mkdir(parents=True, exist_ok=True)
     if csv_yoli.exists():
