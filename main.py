@@ -1,8 +1,3 @@
-"""Videodan mashinalarni aniqlaydi, kuzatadi, sanaydi va natijani data/ papkaga yozadi.
-
-Ishga tushirish:  python main.py --video videos/yangi.mp4 --interval 3
-Chiqish: 'q' tugmasi.
-"""
 import argparse
 import json
 from datetime import datetime
@@ -15,17 +10,13 @@ from tracking import Kuzatuv, pastki_markaz
 from vehicle_counter import Chiziq, Sanagich
 from traffic_analysis import Tahlilchi, saqlash, tirbandlik_indeksi, daraja
 
-# --- SOZLAMALAR: videongizga qarab o'zgartiring (koordinatalar kadrga nisbatan, 0..1) ---
-# Har bir chiziq - bitta yo'nalish. tomon=None: ikki tomonlama; +1/-1: faqat bir tomonga o'tganlar
-# (chap->o'ng chizilgan gorizontal chiziqda +1 = pastga, -1 = tepaga harakat).
 CHIZIQLAR = [
     Chiziq("Chap qatnov", (0.06, 0.68), (0.48, 0.68), tomon=-1),
     Chiziq("O'ng qatnov", (0.56, 0.68), (0.90, 0.68), tomon=-1),
 ]
 ZONA = [(0.0, 0.45), (1.0, 0.45), (1.0, 1.0), (0.0, 1.0)]
-   # zichlik hisoblanadigan hudud. None = butun kadr
 RANGLAR = {"Bo'sh": (0, 160, 0), "O'rtacha": (0, 200, 220), "Zich": (0, 140, 255), "Tirband": (0, 0, 230)}
-SURAT_SONI = 6   # results/ papkaga saqlanadigan belgilangan kadrlar soni
+SURAT_SONI = 6   
 
 
 def parametrlar():
@@ -79,7 +70,7 @@ def main():
     cap = cv2.VideoCapture(a.video)
     fps = cap.get(cv2.CAP_PROP_FPS) or 25
     W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    KICHRAYT = W > 1280          # 4K/Full HD videoni 1280 piksel enigacha kichraytiramiz (tezroq va oyna sig'adi)
+    KICHRAYT = W > 1280         
     if KICHRAYT:
         H, W = int(H * 1280 / W), 1280
     jami_kadr = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 0
