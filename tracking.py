@@ -1,9 +1,7 @@
-"""Mashinalar yo'lini (trayektoriyasini) saqlaydi va tezligini hisoblaydi."""
 from collections import deque
 
 
 def pastki_markaz(quti):
-    """Mashinaning yerga tegib turgan nuqtasi (quti pastki o'rtasi)."""
     x1, y1, x2, y2 = quti
     return ((x1 + x2) / 2, y2)
 
@@ -18,7 +16,6 @@ class Kuzatuv:
         self.oxirgi = {}              # id -> oxirgi ko'ringan kadr
 
     def yangila(self, obyektlar, kadr_no):
-        """Har bir id uchun (oldingi_nuqta, hozirgi_nuqta) qaytaradi."""
         harakat = {}
         for o in obyektlar:
             nuqta = pastki_markaz(o.quti)
@@ -33,8 +30,6 @@ class Kuzatuv:
         return harakat
 
     def tezlik(self, id):
-        """Tezlik: kadr balandligining bir soniyada necha ulushi (0.1 = sekundiga 10% balandlik).
-        Ishonchli bo'lishi uchun kamida 4 ta nuqta kerak, aks holda None."""
         iz = self.izlar.get(id)
         if not iz or len(iz) < 4:
             return None
