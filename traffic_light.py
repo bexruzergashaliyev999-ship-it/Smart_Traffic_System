@@ -11,7 +11,7 @@ class Sozlama:
     hammasi_qizil: int = 2
     sikl_min: int = 40
     sikl_max: int = 120
-    to_yinish: float = 0.5       # yashilda bir yo'nalishdan sekundiga o'tadigan mashina (0.5 = soatiga 1800)
+    to_yinish: float = 0.5     
 
 
 def faza_oqimlari(oqimlar, fazalar):
@@ -47,9 +47,9 @@ def _taqsimla(jami, ulush, lo, hi):
 def moslashuvchan_yashil(faza_oqim, interval_sek, s=Sozlama()):
     n = len(faza_oqim)
     yoqotish = n * (s.sariq + s.hammasi_qizil)
-    y = [max(0.0, q) / interval_sek / s.to_yinish for q in faza_oqim]     # oqim nisbati
+    y = [max(0.0, q) / interval_sek / s.to_yinish for q in faza_oqim]  
     Y = sum(y)
-    sikl = s.sikl_max if Y >= 0.9 else (1.5 * yoqotish + 5) / (1 - Y)     # Webster formulasi
+    sikl = s.sikl_max if Y >= 0.9 else (1.5 * yoqotish + 5) / (1 - Y)    
     sikl = min(max(sikl, s.sikl_min), s.sikl_max)
     ulush = y if Y > 0 else [1] * n
     g = _taqsimla(sikl - yoqotish, ulush, s.min_yashil, s.max_yashil)
