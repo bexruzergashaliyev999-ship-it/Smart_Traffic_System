@@ -1,7 +1,3 @@
-"""Svetofor: yashil vaqt kutilayotgan oqimga qarab Webster usulida hisoblanadi, navbat simulyatsiyasi bilan tekshiriladi.
-
-Faza = birga yashil bo'ladigan yo'nalishlar guruhi (masalan, qarama-qarshi yo'nalishlar).
-"""
 from dataclasses import dataclass
 
 import numpy as np
@@ -19,12 +15,10 @@ class Sozlama:
 
 
 def faza_oqimlari(oqimlar, fazalar):
-    """Har bir faza uchun eng yuklangan yo'nalish oqimi (faza shu yo'nalishga qarab belgilanadi)."""
     return [max(oqimlar[i] for i in f) for f in fazalar]
 
 
 def _taqsimla(jami, ulush, lo, hi):
-    """`jami` sekundni ulushlarga qarab bo'ladi, har biri [lo, hi] orasida qoladi."""
     n = len(ulush)
     g = [None] * n
     qoldiq = jami
@@ -51,7 +45,6 @@ def _taqsimla(jami, ulush, lo, hi):
 
 
 def moslashuvchan_yashil(faza_oqim, interval_sek, s=Sozlama()):
-    """faza_oqim: har bir faza uchun interval ichida kutilayotgan mashina soni. Yashil vaqtlar (soniya) qaytaradi."""
     n = len(faza_oqim)
     yoqotish = n * (s.sariq + s.hammasi_qizil)
     y = [max(0.0, q) / interval_sek / s.to_yinish for q in faza_oqim]     # oqim nisbati
@@ -68,8 +61,6 @@ def qat_iy_yashil(n_faza, vaqt=30):
 
 
 class Svetofor:
-    """Fazalar ketma-ket yashil bo'ladi: yashil -> sariq -> hammasi qizil -> keyingi faza."""
-
     def __init__(self, yashil, fazalar, nomlar, s=Sozlama()):
         self.yashil = list(yashil)
         self.fazalar = fazalar
@@ -92,7 +83,6 @@ class Svetofor:
         return "qizil", (b - t) % self.sikl
 
     def holat(self, t):
-        """t soniyadagi holat: har yo'nalish uchun rang va keyingi o'zgarishgacha qolgan vaqt."""
         t %= self.sikl
         natija = []
         for i, nom in enumerate(self.nomlar):
@@ -102,8 +92,6 @@ class Svetofor:
 
 
 def simulyatsiya(yashil, fazalar, oqimlar, interval_sek, s=Sozlama(), davomiylik=3600):
-    """Navbat simulyatsiyasi (sekundma-sekund). Mashinalar tekis keladi, yashilda to'yinish tezligida ketadi.
-    Qaytaradi: (navbat massivi [sekund x yo'nalish], o'rtacha kutish soniyada). Taxminiy model."""
     n = len(oqimlar)
     sv = Svetofor(yashil, fazalar, [str(i) for i in range(n)], s)
     kelish = [max(0.0, q) / interval_sek for q in oqimlar]
