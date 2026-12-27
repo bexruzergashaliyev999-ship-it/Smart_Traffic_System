@@ -5,9 +5,9 @@ from dataclasses import dataclass
 @dataclass
 class Chiziq:
     nom: str
-    a: tuple            # boshlanish nuqtasi (x, y), kadrga nisbatan 0..1
-    b: tuple            # tugash nuqtasi
-    tomon: int = None   # None = ikki tomonlama, +1 yoki -1 = faqat bir yo'nalish
+    a: tuple           
+    b: tuple           
+    tomon: int = None   
 
 
 def _yo(a, b, c):
@@ -43,9 +43,9 @@ class Sanagich:
             for c in chiziqlar
         ]
         self.zona = [(x * w, y * h) for x, y in zona] if zona else None
-        self.sana = {c.nom: Counter() for c in self.chiziqlar}   # chiziq -> {sinf: soni}
-        self._tomon = {}                                         # (id, chiziq) -> oxirgi ma'lum tomon
-        self._otgan = set()                                      # bir mashina bir chiziqda 1 marta
+        self.sana = {c.nom: Counter() for c in self.chiziqlar}   
+        self._tomon = {}                                        
+        self._otgan = set()                                    
 
     def yangila(self, id, sinf, nuqta):
         for c in self.chiziqlar:
