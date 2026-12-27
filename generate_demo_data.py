@@ -1,6 +1,3 @@
-"""Video bo'lmaganda dashboard va bashoratni sinash uchun sun'iy (demo) transport oqimi yaratadi.
-Ishga tushirish:  python generate_demo_data.py
-"""
 import numpy as np
 import pandas as pd
 
@@ -8,7 +5,6 @@ from traffic_analysis import SINFLAR, daraja, saqlash, tirbandlik_indeksi
 
 
 def yarat(kunlar=14, qadam_min=5, seed=42, yonalish_soni=4):
-    """Chorraha ma'lumoti: 4 yo'nalish (1 va 3 qarama-qarshi, 2 va 4 qarama-qarshi)."""
     rng = np.random.default_rng(seed)
     oxir = pd.Timestamp.now().floor("D")
     idx = pd.date_range(oxir - pd.Timedelta(days=kunlar), oxir, freq=f"{qadam_min}min", inclusive="left")
@@ -16,11 +12,10 @@ def yarat(kunlar=14, qadam_min=5, seed=42, yonalish_soni=4):
     dam_olish = np.asarray(idx.dayofweek) >= 5
 
     tepa = lambda m, w: np.exp(-0.5 * ((soat - m) / w) ** 2)
-    asos = 0.12 + 0.95 * tepa(8.5, 1.2) + 1.0 * tepa(18, 1.5) + 0.35 * tepa(13, 2)   # ertalab va kechki "pik"
+    asos = 0.12 + 0.95 * tepa(8.5, 1.2) + 1.0 * tepa(18, 1.5) + 0.35 * tepa(13, 2)  
     asos = asos * np.where(dam_olish, 0.6, 1.0)
     jami_mu = 100 * asos * (qadam_min / 5)
 
-    # 1-3 yo'nalishlar ertalab, 2-4 yo'nalishlar kechqurun gavjumroq
     ns = 1 + 0.35 * tepa(8.5, 1.5) - 0.30 * tepa(18, 1.5)
     ew = 2 - ns
     vazn = np.array([ns, ew, ns, ew])[:yonalish_soni].T
