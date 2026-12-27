@@ -1,4 +1,3 @@
-"""Avtomatik xulosa va PDF hisobot (qo'shimcha kutubxona kerak emas, faqat matplotlib)."""
 import io
 import textwrap
 
@@ -13,7 +12,6 @@ RANG = {"Bo'sh": "#2e9e4f", "O'rtacha": "#e6c229", "Zich": "#f08a24", "Tirband":
 
 
 def xulosa(df):
-    """Ma'lumotdan asosiy xulosalar ro'yxati (matn)."""
     n = len(df)
     qadam = int(df["vaqt"].diff().median().total_seconds()) if n > 1 else 0
     eng = df.loc[df["jami"].idxmax()]
@@ -50,8 +48,6 @@ def _grafiklar(df, ax1, ax2, ax3):
 
 
 def pdf_hisobot(df, jadval=None, reja=None, metrikalar=None, sarlavha="Aqlli chorraha: tirbandlik hisoboti"):
-    """PDF baytlarini qaytaradi.  jadval: bashorat DataFrame, reja: svetofor jadvali DataFrame,
-    metrikalar: {nom: qiymat} (masalan kutish vaqtlari)."""
     buf = io.BytesIO()
     with PdfPages(buf) as pdf:
         # 1-sahifa: xulosa
@@ -65,13 +61,11 @@ def pdf_hisobot(df, jadval=None, reja=None, metrikalar=None, sarlavha="Aqlli cho
             y -= 0.01
         pdf.savefig(fig); plt.close(fig)
 
-        # 2-sahifa: grafiklar
         fig, axs = plt.subplots(3, 1, figsize=(8.27, 11.69))
         _grafiklar(df, *axs)
         fig.tight_layout(pad=3)
         pdf.savefig(fig); plt.close(fig)
 
-        # 3-sahifa: bashorat va svetofor
         if jadval is not None or reja is not None:
             fig = plt.figure(figsize=(8.27, 11.69))
             if jadval is not None:
