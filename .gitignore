@@ -1,0 +1,8 @@
+﻿videos/
+results/
+results2/
+data/*.db
+data/traffic_data.csv
+*.pt
+__pycache__/
+.venv/
