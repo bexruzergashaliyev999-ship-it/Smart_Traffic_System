@@ -1,4 +1,3 @@
-"""Tirbandlikni bashorat qiladi: ARIMA (vaqt qatori) + Random Forest, ikkalasining o'rtachasi."""
 import warnings
 
 import numpy as np
@@ -9,7 +8,7 @@ from statsmodels.tsa.arima.model import ARIMA
 from traffic_analysis import DARAJALAR
 
 
-MAKS_TARIX = 800    # modelga beriladigan eng ko'p oxirgi intervallar (tezlik uchun)
+MAKS_TARIX = 800    
 
 
 def seriya_tayyorla(df, ustun="jami"):
@@ -55,7 +54,7 @@ def rf_bashorat(s, qadam, lag=6):
 
     kelajak = _kelajak_indeksi(s, qadam)
     kb = _vaqt_belgilari(kelajak)
-    oyna = list(y[-lag:][::-1])          # eng yangisi birinchi
+    oyna = list(y[-lag:][::-1])         
     chiqish = []
     for k in range(qadam):
         p = float(model.predict([np.r_[oyna[:lag], kb[k]]])[0])
@@ -65,7 +64,6 @@ def rf_bashorat(s, qadam, lag=6):
 
 
 def _ikkalasi(s, qadam):
-    """(arima, rf) bashoratlari; ishlamasa None."""
     a = r = None
     try:
         a = arima_bashorat(s, qadam)
@@ -79,7 +77,6 @@ def _ikkalasi(s, qadam):
 
 
 def _ansambl(a, r, qadam, s, vazn=None):
-    """ARIMA va RF ning vaznli o'rtachasi (vazn yo'q bo'lsa teng)."""
     q = [(x, (vazn or {}).get(k, 1.0)) for k, x in (("arima", a), ("rf", r)) if x is not None]
     if not q:
         return np.full(qadam, float(s.mean()))
@@ -87,9 +84,6 @@ def _ansambl(a, r, qadam, s, vazn=None):
 
 
 def baholash(s, qadam=6, soni=3):
-    """Modellarni o'tmishda sinaydi: oxirgi 20% ichidagi `soni` ta nuqtadan keyingi `qadam` intervalni bashorat qilib,
-    haqiqiy qiymat bilan solishtiradi (MAE: o'rtacha xato, mashina soni). Aynan foydalanishdagi gorizontda baholanadi.
-    Qaytaradi: (xatolar, ansambl vaznlari). Vazn = 1/MAE: aniqroq model ko'proq hissa qo'shadi."""
     n = len(s)
     if n < 20 + qadam:
         return None, None
@@ -117,7 +111,6 @@ def baholash(s, qadam=6, soni=3):
 
 
 def bashorat(df, qadam=6, ustun="jami", baho=True):
-    """Keyingi `qadam` ta interval uchun bashorat. Qaytaradi: (jadval, xatolar, ogohlantirish)."""
     s = seriya_tayyorla(df, ustun)
     if len(s) < 8:
         raise ValueError(f"Bashorat uchun kamida 8 ta interval kerak, hozir {len(s)} ta.")
@@ -136,13 +129,11 @@ def bashorat(df, qadam=6, ustun="jami", baho=True):
 
 
 def yonalish_bashorat(df, qadam=6):
-    """Har bir yo'nalish (yonalish_1, yonalish_2, ...) uchun ansambl bashorati."""
     return {u: bashorat(df, qadam, u, baho=False)[0]["ansambl"].values
             for u in df.columns if u.startswith("yonalish_")}
 
 
 def daraja_bashorat(qiymat, tarix):
-    """Bashorat qilingan mashina sonini tarixga solishtirib daraja beradi."""
     q25, q60, q85 = np.percentile(tarix, [25, 60, 85])
     if qiymat < q25:
         return DARAJALAR[0]
