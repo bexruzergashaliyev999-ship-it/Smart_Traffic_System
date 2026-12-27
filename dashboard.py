@@ -1,4 +1,3 @@
-"""Streamlit boshqaruv paneli.  Ishga tushirish:  streamlit run dashboard.py"""
 import json
 import os
 import subprocess
